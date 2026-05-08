@@ -80,7 +80,8 @@ app.get('/api/generate-image', async (req, res) => {
     if (!prompt) return res.status(400).json({ error: 'Prompt is required' });
 
     console.log(`🎨 Generate Image request: "${prompt}"`);
-    const targetUrl = `https://api-faa.my.id/faa/ai-text2img-pro?prompt=${encodeURIComponent(prompt)}`;
+    // Menggunakan Pollinations AI yang lebih stabil
+    const targetUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true`;
 
     try {
         console.log(`📡 Fetching image from: ${targetUrl}`);
