@@ -16,6 +16,10 @@
       "dest": "server.js"
     },
     {
+      "src": "/(index.html|image-style.css|image-script.js)",
+      "continue": true
+    },
+    {
       "src": "/(.*)",
       "dest": "server.js"
     }
