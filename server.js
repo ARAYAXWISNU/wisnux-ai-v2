@@ -99,7 +99,16 @@ app.get('/api/generate-image', async (req, res) => {
     }
 });
 
-// ─── Fallback: sajikan index.html ────────────────────────────────────────────
+// ─── Serve HTML Pages ────────────────────────────────────────────────────────
+app.get('/image.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'image.html'));
+});
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// Fallback for any other routes
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });

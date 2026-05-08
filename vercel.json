@@ -8,7 +8,15 @@
   ],
   "routes": [
     {
-      "src": "/(api|image-style.css|image-script.js|image.html|.*)",
+      "src": "/api/(.*)",
+      "dest": "server.js"
+    },
+    {
+      "src": "/image.html",
+      "dest": "server.js"
+    },
+    {
+      "src": "/(.*)",
       "dest": "server.js"
     }
   ]
