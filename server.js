@@ -83,15 +83,21 @@ app.get('/api/generate-image', async (req, res) => {
     const targetUrl = `https://api-faa.my.id/faa/ai-text2img-pro?prompt=${encodeURIComponent(prompt)}`;
 
     try {
+        console.log(`📡 Fetching image from: ${targetUrl}`);
         const response = await fetch(targetUrl);
-        if (!response.ok) throw new Error(`API returned ${response.status}`);
-
-        const contentType = response.headers.get("content-type");
         
-        // Teruskan content type dan pipe body-nya
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`External API error: ${response.status} - ${errorText}`);
+        }
+
+        const buffer = await response.buffer();
+        const contentType = response.headers.get("content-type") || 'image/png';
+        
+        console.log(`✅ Image received, size: ${buffer.length} bytes, type: ${contentType}`);
+        
         res.setHeader('Content-Type', contentType);
-        response.body.pipe(res);
-        console.log('✅ Image generated and piped to client');
+        res.send(buffer);
 
     } catch (err) {
         console.error('❌ Image Gen error:', err.message);

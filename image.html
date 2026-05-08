@@ -181,29 +181,51 @@ textarea::placeholder { color: #888; }
         async function handleGeneration() {
             const prompt = promptInput.value.trim();
             if (!prompt) { showStatus("Masukkan prompt terlebih dahulu", "error"); return; }
+            
+            console.log("🚀 Memulai generate gambar untuk prompt:", prompt);
             setLoadingState(true);
             showStatus("Sedang bermimpi...", "neutral");
             resultImage.classList.remove('loaded');
             downloadBtn.classList.remove('visible');
+            
             try {
                 const response = await fetch(`/api/generate-image?prompt=${encodeURIComponent(prompt)}`);
-                if (!response.ok) throw new Error(`Server status: ${response.status}`);
+                console.log("📡 Respon server diterima, status:", response.status);
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ error: 'Unknown server error' }));
+                    throw new Error(errorData.error || `Server status: ${response.status}`);
+                }
+
                 const blob = await response.blob();
+                console.log("📦 Blob gambar diterima, ukuran:", blob.size, "bytes");
+                
                 const imageUrl = URL.createObjectURL(blob);
                 displayImage(imageUrl);
                 showStatus("Selesai", "neutral");
             } catch (error) {
-                console.error("Exec Error:", error);
-                showStatus("Kesalahan Koneksi", "error");
+                console.error("❌ Kesalahan Fatal:", error.message);
+                showStatus(`Gagal: ${error.message}`, "error");
                 setLoadingState(false);
             }
         }
 
         function displayImage(src) {
+            console.log("🖼️ Menampilkan gambar di UI...");
             resultImage.src = "";
             const img = new Image();
-            img.onload = () => { resultImage.src = src; resultImage.classList.add('loaded'); setLoadingState(false); downloadBtn.classList.add('visible'); };
-            img.onerror = () => { showStatus("Gagal memuat gambar", "error"); setLoadingState(false); };
+            img.onload = () => { 
+                console.log("✅ Gambar berhasil dimuat!");
+                resultImage.src = src; 
+                resultImage.classList.add('loaded'); 
+                setLoadingState(false); 
+                downloadBtn.classList.add('visible'); 
+            };
+            img.onerror = () => { 
+                console.error("❌ Gagal memuat resource gambar");
+                showStatus("Gagal memuat gambar", "error"); 
+                setLoadingState(false); 
+            };
             img.src = src;
         }
 
