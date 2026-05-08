@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(api|image-style.css|image-script.js|image.html|.*)",
+      "dest": "server.js"
+    }
+  ]
+}
