@@ -35,14 +35,14 @@ app.post('/api/chat', async (req, res) => {
     }
 
     if (!API_KEY) {
-        console.error('❌ GEMINI_API_KEY tidak ditemukan!');
+        console.error('❌ wisnux_API_KEY tidak ditemukan!');
         return res.status(500).json({ error: 'Server belum dikonfigurasi dengan API Key.' });
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
 
     try {
-        console.log('📡 Mengirim request ke Gemini API...');
+        console.log('📡 Mengirim request ke wisnux API...');
         const geminiRes = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -58,7 +58,7 @@ app.post('/api/chat', async (req, res) => {
         const data = await geminiRes.json();
 
         if (data.error) {
-            console.error('❌ Gemini API error:', data.error);
+            console.error('❌wisnux API error:', data.error);
             return res.status(data.error.code || 502).json({ error: data.error.message });
         }
 
@@ -68,7 +68,7 @@ app.post('/api/chat', async (req, res) => {
 
     } catch (err) {
         console.error('❌ Fetch error:', err.message);
-        res.status(500).json({ error: 'Gagal terhubung ke Gemini API: ' + err.message });
+        res.status(500).json({ error: 'Gagal terhubung ke wisnux API: ' + err.message });
     }
 });
 
@@ -86,7 +86,7 @@ app.get('/api/generate-image', async (req, res) => {
     try {
         console.log(`📡 Fetching image from: ${targetUrl}`);
         const response = await fetch(targetUrl);
-        
+
         if (!response.ok) {
             const errorText = await response.text();
             throw new Error(`External API error: ${response.status} - ${errorText}`);
@@ -94,9 +94,9 @@ app.get('/api/generate-image', async (req, res) => {
 
         const buffer = await response.buffer();
         const contentType = response.headers.get("content-type") || 'image/png';
-        
+
         console.log(`✅ Image received, size: ${buffer.length} bytes, type: ${contentType}`);
-        
+
         res.setHeader('Content-Type', contentType);
         res.send(buffer);
 
